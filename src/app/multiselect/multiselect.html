@@ -1,0 +1,67 @@
+<div class="multiselect" [class.multiselect--disabled]="deshabilitadoPorFormulario()">
+  <button
+    type="button"
+    class="multiselect__control"
+    [class.multiselect__control--abierto]="abierto()"
+    [disabled]="deshabilitadoPorFormulario()"
+    (click)="alternarPanel()"
+  >
+    @if (opcionesSeleccionadas().length === 0) {
+      <span class="multiselect__placeholder">{{ placeholder() }}</span>
+    } @else {
+      <span class="multiselect__chips">
+        @for (opcion of opcionesSeleccionadas(); track opcion.id) {
+          <span class="multiselect__chip">
+            {{ opcion.etiqueta }}
+            <span class="multiselect__chip-quitar" (click)="quitarChip(opcion.id, $event)">✕</span>
+          </span>
+        }
+      </span>
+    }
+    <span class="multiselect__flecha" aria-hidden="true">{{ abierto() ? '▴' : '▾' }}</span>
+  </button>
+
+  @if (abierto()) {
+    <div class="multiselect__panel">
+      @if (filtro()) {
+        <input
+          class="multiselect__busqueda"
+          type="search"
+          placeholder="Buscar..."
+          [value]="terminoBusqueda()"
+          (input)="onBusquedaCambio($any($event.target).value)"
+          (click)="$event.stopPropagation()"
+        />
+      }
+
+      @if (mostrarAccionesMasivas()) {
+        <div class="multiselect__acciones">
+          <button type="button" (click)="seleccionarTodo($event)" [disabled]="todasSeleccionadas()">
+            Seleccionar todo
+          </button>
+          <button type="button" (click)="limpiarSeleccion($event)" [disabled]="opcionesSeleccionadas().length === 0">
+            Limpiar
+          </button>
+        </div>
+      }
+
+      <ul class="multiselect__lista">
+        @for (opcion of opcionesFiltradas(); track opcion.id) {
+          <li class="multiselect__opcion" [class.multiselect__opcion--disabled]="opcion.deshabilitada">
+            <label class="multiselect__opcion-label">
+              <input
+                type="checkbox"
+                [checked]="estaSeleccionado(opcion.id)"
+                [disabled]="opcion.deshabilitada"
+                (change)="alternarOpcion(opcion)"
+              />
+              <span>{{ opcion.etiqueta }}</span>
+            </label>
+          </li>
+        } @empty {
+          <li class="multiselect__sin-resultados">Sin resultados</li>
+        }
+      </ul>
+    </div>
+  }
+</div>

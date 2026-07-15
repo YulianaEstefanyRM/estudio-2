@@ -1,0 +1,116 @@
+<div class="data-table">
+  <div class="data-table__toolbar">
+    <input
+      type="search"
+      class="data-table__busqueda"
+      placeholder="Buscar..."
+      [value]="terminoBusqueda()"
+      (input)="onBusquedaCambio($any($event.target).value)"
+    />
+
+    <label class="data-table__tamano">
+      Filas por página:
+      <select [value]="tamanoPagina()" (change)="cambiarTamanoPagina(+$any($event.target).value)">
+        @for (tamano of tamanosPagina(); track tamano) {
+          <option [value]="tamano">{{ tamano }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        @if (seleccionable()) {
+          <th class="data-table__col-check">
+            <input type="checkbox" [checked]="todasSeleccionadasEnPagina()" (change)="alternarSeleccionPagina()" />
+          </th>
+        }
+        @if (expandible()) {
+          <th class="data-table__col-expandir"></th>
+        }
+        @for (columna of columnas(); track columna.campo) {
+          <th [class.data-table__ordenable]="columna.ordenable" (click)="alternarOrden(columna)">
+            {{ columna.encabezado }}
+            @if (columna.ordenable) {
+              <span class="data-table__icono-orden">{{ obtenerIconoOrden(columna) }}</span>
+            }
+          </th>
+        }
+        @if (editable()) {
+          <th class="data-table__col-acciones">Acciones</th>
+        }
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (fila of datosPagina(); track obtenerId()(fila)) {
+        <tr>
+          @if (seleccionable()) {
+            <td class="data-table__col-check">
+              <input type="checkbox" [checked]="estaSeleccionada(fila)" (change)="alternarSeleccionFila(fila)" />
+            </td>
+          }
+          @if (expandible()) {
+            <td class="data-table__col-expandir">
+              <button type="button" class="data-table__boton-expandir" (click)="alternarExpansion(fila)">
+                {{ estaExpandida(fila) ? '▾' : '▸' }}
+              </button>
+            </td>
+          }
+
+          @for (columna of columnas(); track columna.campo) {
+            <td>
+              @if (estaEnEdicion(fila) && columna.editable !== false && columna.tipo !== 'estado') {
+                <input
+                  class="data-table__input-edicion"
+                  [value]="borrador()[columna.campo] ?? ''"
+                  (input)="actualizarBorrador(columna.campo, $any($event.target).value)"
+                />
+              } @else if (columna.tipo === 'estado') {
+                <app-badge [status]="obtenerValorCelda(fila, columna)"></app-badge>
+              } @else {
+                {{ obtenerValorCelda(fila, columna) }}
+              }
+            </td>
+          }
+
+          @if (editable()) {
+            <td class="data-table__col-acciones">
+              @if (estaEnEdicion(fila)) {
+                <button type="button" (click)="guardarEdicion(fila)">Guardar</button>
+                <button type="button" (click)="cancelarEdicion()">Cancelar</button>
+              } @else {
+                <button type="button" (click)="iniciarEdicion(fila)">Editar</button>
+              }
+            </td>
+          }
+        </tr>
+
+        @if (expandible() && estaExpandida(fila)) {
+          <tr class="data-table__fila-detalle">
+            <td [attr.colspan]="columnasTotales()">
+              @if (plantillaDetalle(); as plantilla) {
+                <ng-container *ngTemplateOutlet="plantilla; context: { $implicit: fila }"></ng-container>
+              } @else {
+                <pre>{{ fila | json }}</pre>
+              }
+            </td>
+          </tr>
+        }
+      } @empty {
+        <tr>
+          <td [attr.colspan]="columnasTotales()" class="data-table__sin-datos">Sin resultados</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="data-table__paginacion">
+    <button type="button" (click)="irAPagina(paginaActual() - 1)" [disabled]="paginaActual() === 1">Anterior</button>
+    <span>Página {{ paginaActual() }} de {{ totalPaginas() }}</span>
+    <button type="button" (click)="irAPagina(paginaActual() + 1)" [disabled]="paginaActual() === totalPaginas()">
+      Siguiente
+    </button>
+  </div>
+</div>

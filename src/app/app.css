@@ -1,0 +1,61 @@
+:host {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.pagina {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.pagina__encabezado h1 {
+  margin: 0 0 0.25rem;
+}
+
+.pagina__encabezado p {
+  color: #6b7280;
+  margin: 0 0 2rem;
+}
+
+.seccion {
+  margin-bottom: 3rem;
+}
+
+.seccion h2 {
+  margin-bottom: 0.25rem;
+}
+
+.seccion > p {
+  color: #6b7280;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.fila-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fila-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.fila-inputs app-text-input {
+  flex: 1 1 220px;
+  min-width: 220px;
+}
+
+.texto-secundario {
+  color: #6b7280;
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.detalle-usuario p {
+  margin: 0.15rem 0;
+  font-size: 0.85rem;
+}

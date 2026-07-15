@@ -1,0 +1,142 @@
+.multiselect {
+  position: relative;
+  font-size: 0.9rem;
+  max-width: 420px;
+}
+
+.multiselect__control {
+  width: 100%;
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  background: #fff;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.multiselect__control--abierto {
+  border-color: #2563eb;
+}
+
+.multiselect--disabled .multiselect__control {
+  background: #f3f4f6;
+  cursor: not-allowed;
+  color: #9ca3af;
+}
+
+.multiselect__placeholder {
+  color: #9ca3af;
+  flex: 1;
+}
+
+.multiselect__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.multiselect__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: color-mix(in srgb, #2563eb 12%, transparent);
+  color: #1d4ed8;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.78rem;
+}
+
+.multiselect__chip-quitar {
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.multiselect__chip-quitar:hover {
+  color: #b91c1c;
+}
+
+.multiselect__flecha {
+  color: #6b7280;
+  margin-left: auto;
+}
+
+.multiselect__panel {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem;
+}
+
+.multiselect__busqueda {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.multiselect__acciones {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.multiselect__acciones button {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 0.3rem;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.multiselect__acciones button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.multiselect__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.multiselect__opcion-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.3rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.multiselect__opcion-label:hover {
+  background: #f3f4f6;
+}
+
+.multiselect__opcion--disabled .multiselect__opcion-label {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.multiselect__sin-resultados {
+  color: #9ca3af;
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 0.82rem;
+}

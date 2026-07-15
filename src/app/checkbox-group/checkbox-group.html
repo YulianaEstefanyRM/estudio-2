@@ -1,0 +1,34 @@
+<div
+  class="checkbox-group"
+  [class.checkbox-group--horizontal]="disposicion() === 'horizontal'"
+  [class.checkbox-group--grid]="disposicion() === 'grid'"
+  [ngStyle]="estiloGrid()"
+>
+  @for (opcion of opciones(); track opcion.id) {
+    <label
+      class="checkbox-item"
+      [class.checkbox-item--disabled]="deshabilitadoPorFormulario() || opcion.deshabilitada"
+    >
+      <input
+        [type]="modo() === 'single' ? 'radio' : 'checkbox'"
+        [name]="modo() === 'single' ? nombreGrupo : null"
+        [checked]="estaSeleccionado(opcion.id)"
+        [disabled]="deshabilitadoPorFormulario() || opcion.deshabilitada"
+        (change)="alternar(opcion)"
+        (blur)="onTouched()"
+      />
+      <span>{{ opcion.etiqueta }}</span>
+    </label>
+  }
+</div>
+
+@if (modo() === 'multiple' && opciones().length > 1) {
+  <div class="checkbox-group__acciones">
+    <button type="button" (click)="seleccionarTodo()" [disabled]="deshabilitadoPorFormulario()">
+      Seleccionar todo
+    </button>
+    <button type="button" (click)="limpiarSeleccion()" [disabled]="deshabilitadoPorFormulario()">
+      Limpiar
+    </button>
+  </div>
+}

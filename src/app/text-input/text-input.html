@@ -1,0 +1,49 @@
+<div class="text-input">
+  @if (label()) {
+    <label class="text-input__label">
+      {{ label() }}
+      @if (required()) {
+        <span class="text-input__requerido">*</span>
+      }
+    </label>
+  }
+
+  <div class="text-input__control" [class.text-input__control--error]="!!errorMessage()">
+    @if (iconLeft()) {
+      <span class="text-input__icono" aria-hidden="true">{{ iconLeft() }}</span>
+    }
+
+    <input
+      [type]="tipoNativo()"
+      [value]="valor()"
+      [placeholder]="placeholder()"
+      [attr.maxlength]="maxLength()"
+      [disabled]="deshabilitadoPorFormulario()"
+      (input)="onInput($any($event.target).value)"
+      (blur)="onTouched()"
+    />
+
+    @if (type() === 'password') {
+      <button
+        type="button"
+        class="text-input__boton-icono"
+        (click)="alternarVisibilidadPassword()"
+        [attr.aria-label]="mostrarPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+      >
+        {{ mostrarPassword() ? '🙈' : '👁' }}
+      </button>
+    }
+  </div>
+
+  <div class="text-input__pie">
+    @if (errorMessage()) {
+      <span class="text-input__error">{{ errorMessage() }}</span>
+    } @else if (helpText()) {
+      <span class="text-input__ayuda">{{ helpText() }}</span>
+    }
+
+    @if (maxLength() !== null) {
+      <span class="text-input__contador">{{ valor().length }}/{{ maxLength() }}</span>
+    }
+  </div>
+</div>

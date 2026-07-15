@@ -1,0 +1,6 @@
+<span class="badge" [class]="estilo().claseCss">
+  @if (!hideIcon() && estilo().icono) {
+    <span class="badge__icono" aria-hidden="true">{{ estilo().icono }}</span>
+  }
+  <span class="badge__texto">{{ obtenerEtiqueta() }}</span>
+</span>

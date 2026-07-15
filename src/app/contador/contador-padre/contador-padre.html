@@ -1,0 +1,14 @@
+<div class="contador-padre">
+  <h2>Contador: {{ contador }}</h2>
+
+  <!--
+    [valor]="contador"        -> Padre a Hijo: pasa el estado actual.
+    (incrementar)="..."       -> Hijo a Padre: escucha el evento emitido por el hijo.
+    (decrementar)="..."
+  -->
+  <app-contador-hijo
+    [valor]="contador"
+    (incrementar)="incrementarContador()"
+    (decrementar)="decrementarContador()"
+  ></app-contador-hijo>
+</div>

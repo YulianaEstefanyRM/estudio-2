@@ -1,0 +1,128 @@
+.pagina {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  font-family: sans-serif;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+.demo {
+  border: 1px dashed #999;
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+.caja {
+  padding: 1rem;
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+  min-width: 60px;
+  text-align: center;
+}
+
+.caja-a { background: #4C6EF5; }
+.caja-b { background: #F76707; }
+.caja-c { background: #099268; }
+
+/* 1. Flexbox en fila: reparte el espacio horizontal entre las cajas */
+.flex-fila {
+  display: flex;
+  justify-content: space-between; /* separa las cajas a lo ancho del contenedor */
+  align-items: center;            /* las centra verticalmente entre sí */
+  gap: 1rem;
+}
+
+/* 2. Flexbox en columna: apila y centra las cajas verticalmente */
+.flex-columna {
+  display: flex;
+  flex-direction: column; /* cambia el eje principal de horizontal a vertical */
+  align-items: center;    /* centra horizontalmente cada caja */
+  gap: 0.75rem;
+}
+
+/* 3. CSS Grid: cuadrícula de 3 columnas iguales */
+.grid-demo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas de igual ancho */
+  gap: 1rem;
+}
+
+/* 4. Position relative + absolute */
+.tarjeta {
+  position: relative; /* se convierte en el "marco de referencia" para elementos internos */
+  background: #f1f3f5;
+  padding: 2rem 1rem;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.badge {
+  position: absolute; /* se ubica respecto al ancestro con position: relative más cercano (.tarjeta) */
+  top: -10px;
+  right: -10px;
+  background: #e03131;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+/* 5. Position fixed dentro de un contenedor "acotado" */
+.ventana-simulada {
+  position: relative;
+  height: 150px;
+  overflow-y: auto;      /* crea su propio scroll interno */
+  transform: translateZ(0); /* truco: un ancestro con transform se vuelve el "viewport" del fixed */
+}
+
+.scroll-contenido {
+  padding: 0.5rem;
+}
+
+.boton-fijo {
+  position: fixed;   /* se ancla al contenedor con transform (arriba), no a la ventana del navegador */
+  bottom: 10px;
+  right: 10px;
+  background: #1971c2;
+  color: white;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* 6. z-index: quién queda por encima al superponerse */
+.apilado {
+  position: relative;
+  height: 100px;
+}
+
+.capa {
+  position: absolute;
+  width: 140px;
+  height: 80px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+.capa-fondo {
+  background: #868e96;
+  top: 10px;
+  left: 10px;
+  z-index: 1; /* queda debajo */
+}
+
+.capa-frente {
+  background: #ae3ec9;
+  top: 30px;
+  left: 60px;
+  z-index: 2; /* queda encima al tener un valor mayor */
+}

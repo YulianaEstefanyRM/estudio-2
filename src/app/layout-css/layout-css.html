@@ -1,0 +1,79 @@
+<div class="pagina">
+  <h1>Ubicación de elementos con CSS</h1>
+  <p>Ejemplos educativos de cómo el CSS decide dónde aparece cada elemento en pantalla.</p>
+
+  <!-- 1. Flexbox: distribuir elementos en una fila -->
+  <section>
+    <h2>1. Flexbox (fila)</h2>
+    <p><code>display: flex</code> + <code>justify-content</code> reparten el espacio horizontal entre las cajas.</p>
+    <div class="demo flex-fila">
+      <div class="caja caja-a">A</div>
+      <div class="caja caja-b">B</div>
+      <div class="caja caja-c">C</div>
+    </div>
+  </section>
+
+  <!-- 2. Flexbox: columna centrada -->
+  <section>
+    <h2>2. Flexbox (columna centrada)</h2>
+    <p><code>flex-direction: column</code> + <code>align-items: center</code> centran las cajas verticalmente.</p>
+    <div class="demo flex-columna">
+      <div class="caja caja-a">1</div>
+      <div class="caja caja-b">2</div>
+      <div class="caja caja-c">3</div>
+    </div>
+  </section>
+
+  <!-- 3. CSS Grid: cuadrícula -->
+  <section>
+    <h2>3. CSS Grid (cuadrícula)</h2>
+    <p><code>display: grid</code> + <code>grid-template-columns</code> ubican las cajas en filas y columnas fijas.</p>
+    <div class="demo grid-demo">
+      <div class="caja caja-a">1</div>
+      <div class="caja caja-b">2</div>
+      <div class="caja caja-c">3</div>
+      <div class="caja caja-a">4</div>
+      <div class="caja caja-b">5</div>
+      <div class="caja caja-c">6</div>
+    </div>
+  </section>
+
+  <!-- 4. Position relative + absolute -->
+  <section>
+    <h2>4. Position: relative + absolute</h2>
+    <p>La tarjeta es <code>position: relative</code> (es el punto de referencia) y el badge es <code>position: absolute</code> (se ubica respecto a esa tarjeta, no respecto a la página).</p>
+    <div class="demo">
+      <div class="tarjeta">
+        Tarjeta de producto
+        <span class="badge">Nuevo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Position fixed -->
+  <section>
+    <h2>5. Position: fixed</h2>
+    <p><code>position: fixed</code> ubica el elemento respecto a la ventana del navegador (o respecto al contenedor si este tiene <code>transform</code>). Aquí el contenedor simula una "ventana" propia gracias a <code>transform: translateZ(0)</code>, así el botón fijo no se escapa de la caja al hacer scroll.</p>
+    <div class="demo ventana-simulada">
+      <div class="scroll-contenido">
+        <p>Desplázate dentro de este recuadro...</p>
+        <p>El botón "Fijo" se queda siempre visible en la misma esquina.</p>
+        <p>Sigue bajando...</p>
+        <p>Más contenido de relleno...</p>
+        <p>Y un poco más...</p>
+        <p>Fin del contenido.</p>
+      </div>
+      <button class="boton-fijo" type="button">Fijo</button>
+    </div>
+  </section>
+
+  <!-- 6. z-index: orden de apilamiento -->
+  <section>
+    <h2>6. z-index (orden de apilamiento)</h2>
+    <p>Cuando dos elementos se superponen, <code>z-index</code> decide cuál queda encima. Mayor <code>z-index</code> = más arriba en la pila.</p>
+    <div class="demo apilado">
+      <div class="capa capa-fondo">z-index: 1</div>
+      <div class="capa capa-frente">z-index: 2</div>
+    </div>
+  </section>
+</div>
